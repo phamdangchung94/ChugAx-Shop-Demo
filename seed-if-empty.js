@@ -12,8 +12,15 @@ if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
-if (!fs.existsSync(DB_PATH)) {
-  console.log('🌱 Database not found — running seed-demo.js...');
+const forceReseed = process.env.FORCE_RESEED === '1';
+
+if (forceReseed || !fs.existsSync(DB_PATH)) {
+  if (forceReseed && fs.existsSync(DB_PATH)) {
+    fs.unlinkSync(DB_PATH);
+    if (fs.existsSync(DB_PATH + '-shm')) fs.unlinkSync(DB_PATH + '-shm');
+    if (fs.existsSync(DB_PATH + '-wal')) fs.unlinkSync(DB_PATH + '-wal');
+  }
+  console.log('🌱 Seeding database...');
   require('./seed-demo.js');
 } else {
   // Check if DB has data
