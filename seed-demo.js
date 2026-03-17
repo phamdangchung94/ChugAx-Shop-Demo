@@ -63,21 +63,21 @@ console.log(`✅ ${tags.length} tags`);
 
 // ==================== PRODUCTS ====================
 const products = [
-  { name: 'ChatGPT Plus - 1 tháng', duration: 30, cost: 250000, sell: 350000, tagIds: [1, 12] },
-  { name: 'ChatGPT Plus - 3 tháng', duration: 90, cost: 700000, sell: 950000, tagIds: [1, 11] },
-  { name: 'ChatGPT Plus - 1 năm', duration: 365, cost: 2500000, sell: 3500000, tagIds: [1, 11, 12] },
-  { name: 'ChatGPT Team - 1 tháng', duration: 30, cost: 500000, sell: 700000, tagIds: [2] },
-  { name: 'Google AI Ultra - 1 tháng', duration: 30, cost: 300000, sell: 450000, tagIds: [3, 12] },
-  { name: 'Google AI Ultra - 6 tháng', duration: 180, cost: 1600000, sell: 2400000, tagIds: [3, 11] },
-  { name: 'Google AI Ultra - 1 năm', duration: 365, cost: 3000000, sell: 4500000, tagIds: [3, 11, 12] },
-  { name: 'Google AI Premium - 1 tháng', duration: 30, cost: 150000, sell: 250000, tagIds: [4] },
-  { name: 'Freepik Premium - 1 tháng', duration: 30, cost: 80000, sell: 150000, tagIds: [5, 12] },
-  { name: 'Freepik Premium - 1 năm', duration: 365, cost: 800000, sell: 1500000, tagIds: [5, 6, 11] },
-  { name: 'Claude Pro - 1 tháng', duration: 30, cost: 400000, sell: 550000, tagIds: [7, 10] },
-  { name: 'Claude Pro - 3 tháng', duration: 90, cost: 1100000, sell: 1500000, tagIds: [7, 11] },
-  { name: 'Claude Team - 1 tháng', duration: 30, cost: 600000, sell: 850000, tagIds: [8] },
-  { name: 'AI Bundle (ChatGPT + Claude) - 1 tháng', duration: 30, cost: 600000, sell: 800000, tagIds: [9, 10] },
-  { name: 'AI Bundle (All 4) - 1 tháng', duration: 30, cost: 900000, sell: 1200000, tagIds: [9, 10, 11] },
+  { name: 'ChatGPT Plus - 1 tháng', duration: 30, cost: 310000, sell: 350000, tagIds: [1, 12] },
+  { name: 'ChatGPT Plus - 3 tháng', duration: 90, cost: 870000, sell: 950000, tagIds: [1, 11] },
+  { name: 'ChatGPT Plus - 1 năm', duration: 365, cost: 3200000, sell: 3500000, tagIds: [1, 11, 12] },
+  { name: 'ChatGPT Team - 1 tháng', duration: 30, cost: 630000, sell: 700000, tagIds: [2] },
+  { name: 'Google AI Ultra - 1 tháng', duration: 30, cost: 400000, sell: 450000, tagIds: [3, 12] },
+  { name: 'Google AI Ultra - 6 tháng', duration: 180, cost: 2150000, sell: 2400000, tagIds: [3, 11] },
+  { name: 'Google AI Ultra - 1 năm', duration: 365, cost: 4100000, sell: 4500000, tagIds: [3, 11, 12] },
+  { name: 'Google AI Premium - 1 tháng', duration: 30, cost: 210000, sell: 250000, tagIds: [4] },
+  { name: 'Freepik Premium - 1 tháng', duration: 30, cost: 120000, sell: 150000, tagIds: [5, 12] },
+  { name: 'Freepik Premium - 1 năm', duration: 365, cost: 1350000, sell: 1500000, tagIds: [5, 6, 11] },
+  { name: 'Claude Pro - 1 tháng', duration: 30, cost: 490000, sell: 550000, tagIds: [7, 10] },
+  { name: 'Claude Pro - 3 tháng', duration: 90, cost: 1380000, sell: 1500000, tagIds: [7, 11] },
+  { name: 'Claude Team - 1 tháng', duration: 30, cost: 780000, sell: 850000, tagIds: [8] },
+  { name: 'AI Bundle (ChatGPT + Claude) - 1 tháng', duration: 30, cost: 730000, sell: 800000, tagIds: [9, 10] },
+  { name: 'AI Bundle (All 4) - 1 tháng', duration: 30, cost: 1100000, sell: 1200000, tagIds: [9, 10, 11] },
 ];
 
 const insProd = db.prepare('INSERT INTO products (name, default_duration_days, default_cost_price, default_sell_price) VALUES (?, ?, ?, ?)');
@@ -149,7 +149,7 @@ const accountTemplates = {
 };
 
 const inventoryCounts = { 1: 40, 2: 15, 3: 35, 4: 20, 5: 50, 6: 15, 7: 30, 8: 10 };
-const inventoryCost = { 1: 250000, 2: 500000, 3: 300000, 4: 150000, 5: 80000, 6: 800000, 7: 400000, 8: 600000 };
+const inventoryCost = { 1: 310000, 2: 630000, 3: 400000, 4: 210000, 5: 120000, 6: 1350000, 7: 490000, 8: 780000 };
 
 const insInv = db.prepare('INSERT INTO inventory (tag_id, account_data, status, order_id, cost_price, imported_at) VALUES (?, ?, ?, ?, ?, ?)');
 let totalInv = 0;
@@ -213,8 +213,8 @@ const seedOrders = db.transaction(() => {
     const expiryDate = addDays(createdDate, duration);
     const createdAt = datetime(createdDate);
 
-    // Realistic pricing with some variance
-    const variance = (Math.random() - 0.5) * 0.1; // ±5%
+    // Realistic pricing with small variance
+    const variance = (Math.random() - 0.5) * 0.06; // ±3%
     const sellPrice = Math.round(product.sell * (1 + variance) / 1000) * 1000;
     const costPrice = product.cost;
 
