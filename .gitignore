@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment variables (NEVER commit!)
+.env
+.env.local
+.env.*.local
+
+# SQLite database & data (stay on the server, not in git)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Backups
+backup_*/
+
+# OS / Editor
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Build artifacts (if any)
+dist/*.map
+
+# Railway
+# .railwayignore intentionally kept in git

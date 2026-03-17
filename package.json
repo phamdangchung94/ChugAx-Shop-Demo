@@ -1,0 +1,31 @@
+{
+  "name": "chugax-shop",
+  "version": "2.0.0",
+  "description": "ChugAx Shop - CRM & Quản Lý Sản Phẩm Số",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "check": "node --check server/index.js && node --check dist/app.js"
+  },
+  "keywords": [
+    "crm",
+    "inventory",
+    "digital-products"
+  ],
+  "author": "ChugAx",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^12.6.2",
+    "compression": "^1.8.0",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.1",
+    "express-session": "^1.19.0"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}

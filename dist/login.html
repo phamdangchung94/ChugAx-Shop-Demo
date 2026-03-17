@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#76e5d2">
+    <meta name="description" content="ChugAx Shop — Hệ thống CRM & Quản lý sản phẩm số. Đăng nhập để quản lý đơn hàng, kho hàng, khách hàng.">
+    <title>ChugAx Shop — Đăng nhập</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <link rel="manifest" href="/manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #0a0e1a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .login-card {
+            background: #111827;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 40px 36px 36px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            color: #8896ab;
+            margin-bottom: 32px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #1a2035;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-family: inherit;
+            font-size: 15px;
+            padding: 12px 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+
+        .form-control:focus-visible {
+            outline: 2px solid #6366f1;
+            outline-offset: 2px;
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 14px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .btn:active {
+            opacity: 0.8;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid #6366f1;
+            outline-offset: 2px;
+        }
+
+        .error-msg {
+            background: rgba(244, 63, 94, 0.12);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            border-radius: 8px;
+            color: #f43f5e;
+            font-size: 13px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            display: none;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <div class="logo">
+            <img src="Logofull.svg" alt="ChugAx Shop" style="height:52px;margin:0 auto 4px;display:block;" />
+        </div>
+        <div class="logo-sub">Quản Lý Sản Phẩm Số</div>
+        <div class="error-msg" id="errMsg" role="alert">Tài khoản hoặc mật khẩu không đúng.</div>
+        <form method="POST" action="/login">
+            <div class="form-group">
+                <label class="form-label" for="username">Tài khoản</label>
+                <input class="form-control" type="text" name="username" id="username" autocomplete="username" autofocus
+                    placeholder="Nhập tài khoản..." required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="password">Mật khẩu</label>
+                <input class="form-control" type="password" name="password" id="password" autocomplete="current-password"
+                    placeholder="Nhập mật khẩu..." required>
+            </div>
+            <button class="btn" type="submit">🔐 Đăng nhập</button>
+        </form>
+    </div>
+    <script>
+        // Show error if ?error=1 in URL
+        const params = new URLSearchParams(location.search);
+        if (params.get('error')) {
+            document.getElementById('errMsg').classList.add('show');
+        }
+        if (params.get('locked')) {
+            const err = document.getElementById('errMsg');
+            err.textContent = 'Quá nhiều lần thử. Vui lòng đợi 15 phút.';
+            err.classList.add('show');
+        }
+        // Loading state on submit
+        document.querySelector('form').addEventListener('submit', function() {
+            const btn = this.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.textContent = 'Đang đăng nhập...';
+        });
+    </script>
+</body>
+
+</html>

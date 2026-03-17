@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChugAx Shop — Hệ thống CRM & Quản lý sản phẩm số, đơn hàng, kho hàng, khách hàng.">
+  <title>ChugAx Shop - Quản Lý Sản Phẩm Số</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/icon.svg">
+</head>
+
+<body>
+  <a href="#mainContent" class="skip-to-content">Bỏ qua điều hướng</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo-wrap">
+        <img src="Logofull.svg" alt="ChugAx Shop" class="sidebar-logo-img" />
+      </div>
+      <nav class="sidebar-nav" aria-label="Menu chính">
+        <a href="#" class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-page="orders" onclick="navigateTo('orders')">
+          <span class="nav-icon">📦</span> Đơn hàng
+        </a>
+        <a href="#" class="nav-item" data-page="inventory" onclick="navigateTo('inventory')">
+          <span class="nav-icon">🏬</span> Kho hàng
+        </a>
+        <a href="#" class="nav-item" data-page="products" onclick="navigateTo('products')">
+          <span class="nav-icon">💎</span> Sản phẩm
+        </a>
+        <a href="#" class="nav-item" data-page="customers" onclick="navigateTo('customers')">
+          <span class="nav-icon">👥</span> Khách hàng
+        </a>
+        <a href="#" class="nav-item" data-page="partners" onclick="navigateTo('partners')">
+          <span class="nav-icon">🤝</span> Đối tác
+        </a>
+        <a href="#" class="nav-item" data-page="settings" onclick="navigateTo('settings')">
+          <span class="nav-icon">⚙️</span> Cài đặt
+        </a>
+        <a href="#" class="nav-item" data-page="history" onclick="navigateTo('history')">
+          <span class="nav-icon">📋</span> Lịch sử
+        </a>
+        <a href="#" class="nav-item" data-page="customer-stats" onclick="navigateTo('customer-stats')">
+          <span class="nav-icon">📈</span> Thống kê KH
+        </a>
+        <a href="#" class="nav-item" data-page="lifecycle" onclick="navigateTo('lifecycle')">
+          <span class="nav-icon">🔄</span> Vòng đời KH
+        </a>
+        <a href="#" class="nav-item" data-page="reports" onclick="navigateTo('reports')">
+          <span class="nav-icon">💰</span> Báo cáo TC
+        </a>
+        <a href="/logout" class="nav-item" aria-label="Đăng xuất">
+          <span class="nav-icon">🚪</span> Đăng xuất
+        </a>
+      </nav>
+    </aside>
+    <main class="main-content" id="mainContent"></main>
+  </div>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="Menu di động">
+    <a href="#" class="bottom-nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+      <span class="bottom-nav-icon">📊</span><span class="bottom-nav-label">Tổng quan</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="orders" onclick="navigateTo('orders')">
+      <span class="bottom-nav-icon">📦</span><span class="bottom-nav-label">Đơn hàng</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="inventory" onclick="navigateTo('inventory')">
+      <span class="bottom-nav-icon">🏬</span><span class="bottom-nav-label">Kho</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="customers" onclick="navigateTo('customers')">
+      <span class="bottom-nav-icon">👥</span><span class="bottom-nav-label">Khách</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="more" onclick="toggleMobileMenu()">
+      <span class="bottom-nav-icon">☰</span><span class="bottom-nav-label">Thêm</span>
+    </a>
+  </nav>
+
+  <!-- Mobile Menu Drawer -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()" aria-hidden="true">
+    <div class="mobile-menu-drawer" role="dialog" aria-label="Menu mở rộng" onclick="event.stopPropagation()">
+      <div class="mobile-menu-header">
+        <img src="Logofull.svg" alt="ChugAx Shop" style="height:32px;" />
+        <button class="mobile-menu-close" onclick="closeMobileMenu()" aria-label="Đóng menu">✕</button>
+      </div>
+      <a href="#" class="mobile-menu-item" onclick="navigateTo('products');closeMobileMenu()">
+        <span>💎</span> Sản phẩm
+      </a>
+      <a href="#" class="mobile-menu-item" onclick="navigateTo('partners');closeMobileMenu()">
+        <span>🤝</span> Đối tác
+      </a>
+      <a href="#" class="mobile-menu-item" onclick="navigateTo('settings');closeMobileMenu()">
+        <span>⚙️</span> Cài đặt
+      </a>
+      <a href="#" class="mobile-menu-item" onclick="navigateTo('history');closeMobileMenu()">
+        <span>📋</span> Lịch sử
+      </a>
+      <a href="#" class="mobile-menu-item" onclick="navigateTo('customer-stats');closeMobileMenu()">
+        <span>📈</span> Thống kê KH
+      </a>
+      <a href="#" class="mobile-menu-item" onclick="navigateTo('lifecycle');closeMobileMenu()">
+        <span>🔄</span> Vòng đời KH
+      </a>
+      <a href="#" class="mobile-menu-item" onclick="navigateTo('reports');closeMobileMenu()">
+        <span>💰</span> Báo cáo TC
+      </a>
+      <a href="/logout" class="mobile-menu-item">
+        <span>🚪</span> Đăng xuất
+      </a>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <!-- FAB: Quick Create Order (Mobile only) -->
+  <button class="fab" id="fabBtn" title="Tạo đơn hàng nhanh" aria-label="Tạo đơn hàng nhanh" onclick="fabAction()">＋</button>
+
+  <!-- Bottom Action Sheet for Mobile Status Picker -->
+  <div class="action-sheet-backdrop" id="asBackdrop" onclick="closeStatusSheet()"></div>
+  <div class="action-sheet" id="actionSheet">
+    <div class="action-sheet-handle"></div>
+    <div class="action-sheet-title" id="asTitle"></div>
+    <div class="action-sheet-options" id="asOptions"></div>
+    <button class="action-sheet-cancel" onclick="closeStatusSheet()">Hủy</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="app.js?v=12"></script>
+</body>
+
+</html>

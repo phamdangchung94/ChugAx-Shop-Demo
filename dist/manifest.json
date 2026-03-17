@@ -1,0 +1,18 @@
+{
+    "name": "ChugAx Shop",
+    "short_name": "ChugAx",
+    "description": "Quản Lý Sản Phẩm Số & CRM",
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "any",
+    "theme_color": "#6366f1",
+    "background_color": "#0a0e1a",
+    "icons": [
+        {
+            "src": "/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}
