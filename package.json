@@ -4,6 +4,7 @@
   "description": "ChugAx Shop - CRM & Quản Lý Sản Phẩm Số",
   "main": "index.js",
   "scripts": {
+    "seed": "node seed-demo.js",
     "start": "node server/index.js",
     "dev": "node server/index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
